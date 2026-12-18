@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Organizer overview{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4"><div><span class="eyebrow">ORGANIZER WORKSPACE</span><h1 class="h2 fw-bold mt-2">Good to see you, {{ current_user.username }}.</h1><p class="text-secondary mb-0">Your workshops and attendance at a glance.</p></div><a href="{{ url_for('organizer.events') }}" class="btn btn-sky">＋ Create workshop</a></div>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3"><div class="stat-card"><span class="stat-label">WORKSHOPS</span><strong>{{ events|length }}</strong><span class="stat-caption">All workshops</span></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="stat-card"><span class="stat-label">REGISTRATIONS</span><strong>{{ registered }}</strong><span class="stat-caption">Across all workshops</span></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="stat-card"><span class="stat-label">CHECK-INS</span><strong>{{ checked_in }}</strong><span class="stat-caption">Successful attendance</span></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="stat-card"><span class="stat-label">QUICK ACTION</span><strong class="stat-action">Live view</strong><a class="stat-caption link-primary" href="{{ url_for('organizer.attendance') }}">Open attendance dashboard →</a></div></div>
+</div>
+<div class="surface-card overflow-hidden">
+  <div class="card-section-heading"><div><h2 class="h5 fw-bold mb-1">Your workshops</h2><p class="text-secondary small mb-0">Manage sessions, capacity, and participant lists.</p></div><a class="btn btn-sm btn-outline-primary" href="{{ url_for('organizer.participants') }}">View participants</a></div>
+  <div class="table-responsive"><table class="table app-table align-middle mb-0"><thead><tr><th>Workshop</th><th>Date</th><th>Location</th><th>Sessions</th><th></th></tr></thead><tbody>
+  {% for event in events %}<tr><td><strong>{{ event.name }}</strong></td><td>{{ event.event_date|localtime('%b %d, %Y') }}</td><td>{{ event.location }}</td><td>{{ event.sessions|length }}</td><td class="text-end"><a class="btn btn-sm btn-light" href="{{ url_for('organizer.sessions', event_id=event.id) }}">Manage sessions</a></td></tr>
+  {% else %}<tr><td colspan="5" class="text-center text-secondary py-5">No workshops yet. Create your first one to get started.</td></tr>{% endfor %}
+  </tbody></table></div>
+</div>
+{% endblock %}

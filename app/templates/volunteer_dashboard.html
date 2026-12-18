@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Volunteer dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4"><div><span class="eyebrow">VOLUNTEER CHECK-IN</span><h1 class="h2 fw-bold mt-2">Your assigned sessions</h1><p class="text-secondary mb-0">Find a participant by code and record their arrival.</p></div><a href="{{ url_for('volunteer.check_in') }}" class="btn btn-sky">Open check-in desk →</a></div>
+<div class="row g-3">{% for session, attended in sessions %}<div class="col-md-6 col-xl-4"><div class="surface-card p-4 h-100"><span class="badge text-bg-light">{{ session.event.event_date|localtime('%b %d, %Y') }}</span><h2 class="h5 fw-bold mt-3">{{ session.name }}</h2><p class="small text-secondary">{{ session.event.name }}</p><div class="d-flex justify-content-between small mb-2"><span>Seats used</span><strong>{{ attended }} / {{ session.capacity }}</strong></div><div class="progress slim-progress"><div class="progress-bar" style="width: {{ [attended / session.capacity * 100, 100]|min }}%"></div></div><p class="small text-secondary mt-3 mb-0">{{ session.starts_at|localtime }} – {{ session.ends_at|localtime }}</p><a href="{{ url_for('volunteer.check_in', session_id=session.id) }}" class="btn btn-outline-primary w-100 mt-3">Check in participant</a></div></div>
+{% else %}<div class="col-12"><div class="empty-state"><div class="empty-icon">⌁</div><h3>No assigned sessions</h3><p>Ask an organizer to assign you to a workshop session.</p></div></div>{% endfor %}</div>
+{% endblock %}

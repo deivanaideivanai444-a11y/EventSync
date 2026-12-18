@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Participant registration{% endblock %}
+{% block content %}
+<div class="row justify-content-center py-3"><div class="col-lg-7 col-xl-6">
+  <div class="page-heading mb-4"><span class="eyebrow">SAVE YOUR SPOT</span><h1 class="h2 fw-bold mt-2">Workshop registration</h1><p class="text-secondary">Register once and keep your Participant Code handy for check-in.</p></div>
+  <div class="surface-card p-4 p-md-5">
+    <form method="post" novalidate>{{ form.hidden_tag() }}
+      <div class="mb-3">{{ form.full_name.label(class="form-label") }}{{ form.full_name(class="form-control", placeholder="e.g. Alex Morgan") }}{% for e in form.full_name.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+      <div class="mb-3">{{ form.email.label(class="form-label") }}{{ form.email(class="form-control", placeholder="you@example.com") }}{% for e in form.email.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+      <div class="mb-3">{{ form.phone.label(class="form-label") }}{{ form.phone(class="form-control", placeholder="Optional") }}{% for e in form.phone.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+      <div class="mb-4">{{ form.event_id.label(class="form-label") }}{{ form.event_id(class="form-select") }}{% for e in form.event_id.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+      {{ form.submit(class="btn btn-sky btn-lg w-100") }}
+    </form>
+    <p class="small text-secondary mt-3 mb-0">Your registration details will be saved securely and used only for event check-in.</p>
+  </div>
+</div></div>
+{% endblock %}

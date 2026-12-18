@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Participant check-in{% endblock %}
+{% block content %}
+<div class="row justify-content-center py-2"><div class="col-lg-7 col-xl-6">
+  <span class="eyebrow">VOLUNTEER CHECK-IN DESK</span><h1 class="h2 fw-bold mt-2">Welcome participants in</h1><p class="text-secondary mb-4">Look up their code and select the session they're attending.</p>
+  <div class="surface-card p-4 p-md-5">
+    <div class="checkin-step"><span>1</span><div><strong>Choose the session</strong><small>Only your assigned sessions appear here.</small></div></div>
+    <form method="post" novalidate>{{ form.hidden_tag() }}
+      <div class="mb-4">{{ form.session_id.label(class="form-label") }}{{ form.session_id(class="form-select form-select-lg", id="session_id") }}{% for e in form.session_id.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+      <div class="checkin-step"><span>2</span><div><strong>Enter Participant Code</strong><small>Use the exact code from the registration confirmation.</small></div></div>
+      <div class="mb-4">{{ form.participant_code.label(class="form-label") }}{{ form.participant_code(class="form-control form-control-lg code-input", placeholder="ES-XXXXXXXX", autocomplete="off", autofocus=true) }}{% for e in form.participant_code.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+      {{ form.submit(class="btn btn-sky btn-lg w-100") }}
+    </form>
+  </div>
+  {% if result %}<div class="checkin-result {{ 'result-success' if result.ok else 'result-error' }}" role="status"><span class="result-symbol">{{ '✓' if result.ok else '!' }}</span><div><strong>{{ result.message }}</strong><small>{{ 'Attendance saved successfully.' if result.ok else 'No attendance record was created.' }}</small></div></div>{% endif %}
+</div></div>
+{% endblock %}

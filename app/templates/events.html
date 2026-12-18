@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Workshop management{% endblock %}
+{% block content %}
+<div class="page-heading mb-4"><span class="eyebrow">EVENT MANAGEMENT</span><h1 class="h2 fw-bold mt-2">Workshops</h1><p class="text-secondary">Create and manage events, then add sessions and assign volunteers.</p></div>
+<div class="row g-4">
+  <div class="col-lg-5"><div class="surface-card p-4"><h2 class="h5 fw-bold mb-3">Create a workshop</h2><form method="post" novalidate>{{ form.hidden_tag() }}
+    {% for field in [form.name, form.event_date, form.location, form.description] %}<div class="mb-3">{{ field.label(class="form-label") }}{{ field(class="form-control" if field.name != 'description' else "form-control", rows="3" if field.name == 'description' else None) }}{% for e in field.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>{% endfor %}
+    {{ form.submit(class="btn btn-sky w-100") }}
+  </form></div></div>
+  <div class="col-lg-7"><div class="surface-card overflow-hidden"><div class="card-section-heading"><h2 class="h5 fw-bold mb-0">All workshops</h2><span class="badge text-bg-light">{{ events|length }} total</span></div>
+    <div class="list-group list-group-flush">
+    {% for event in events %}<div class="list-group-item p-4"><div class="d-flex justify-content-between gap-3"><div><h3 class="h6 fw-bold">{{ event.name }}</h3><p class="small text-secondary mb-2">{{ event.event_date|localtime('%b %d, %Y') }} · {{ event.location }}</p><div class="d-flex gap-2 flex-wrap"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('organizer.sessions', event_id=event.id) }}">Sessions ({{ event.sessions|length }})</a><a class="btn btn-sm btn-light" href="{{ url_for('organizer.edit_event', event_id=event.id) }}">Edit</a></div></div><form method="post" action="{{ url_for('organizer.delete_event', event_id=event.id) }}" onsubmit="return confirm('Delete this workshop and its registrations?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form></div></div>
+    {% else %}<div class="empty-state"><p>No workshops created yet.</p></div>{% endfor %}
+    </div>
+  </div></div>
+</div>
+{% endblock %}

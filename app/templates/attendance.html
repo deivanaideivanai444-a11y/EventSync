@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Live attendance{% endblock %}
+{% block head %}<script defer src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4"><div><span class="eyebrow">LIVE MONITORING</span><h1 class="h2 fw-bold mt-2">Attendance dashboard</h1><p class="text-secondary mb-0">Counts refresh automatically while this page is open.</p></div><div class="connection-pill" id="connection-status" data-state="connecting"><span class="connection-dot"></span><span id="connection-text">Connecting…</span></div></div>
+<div class="surface-card p-3 p-md-4 mb-4"><label for="session-picker" class="form-label fw-semibold">Select workshop session</label>
+  <select id="session-picker" class="form-select">{% for session in sessions %}<option value="{{ session.id }}">{{ session.event.name }} · {{ session.name }}</option>{% endfor %}</select>
+  {% if sessions %}<div class="row g-3 mt-2">
+    <div class="col-sm-6 col-xl-3"><div class="live-stat"><small>CHECKED IN</small><strong id="checked-in">—</strong><span>unique attendees</span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="live-stat"><small>REMAINING SEATS</small><strong id="remaining">—</strong><span>available capacity</span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="live-stat"><small>ATTENDANCE</small><strong id="attendance-percent">—</strong><span id="registered-count">registered participants</span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="live-stat"><small>SESSION CAPACITY</small><strong id="capacity">—</strong><span>total seats</span></div></div>
+  </div>
+  <div class="progress live-progress mt-4"><div class="progress-bar" id="attendance-bar" role="progressbar" style="width: 0%" aria-valuemin="0" aria-valuemax="100"></div></div>
+  <div class="d-flex justify-content-between small text-secondary mt-2"><span>Check-ins refresh every 4 seconds</span><span>Last updated: <strong id="last-updated">Waiting for first update</strong></span></div>
+  {% else %}<div class="empty-state py-4"><h3>No sessions yet</h3><p>Create a workshop session to see live attendance.</p></div>{% endif %}
+</div>
+{% if sessions %}<div class="surface-card overflow-hidden"><div class="card-section-heading"><div><h2 class="h5 fw-bold mb-1">Latest check-in activity</h2><p class="text-secondary small mb-0">Most recent successful arrivals for this session.</p></div><span class="badge text-bg-success-subtle text-success-emphasis">LIVE</span></div>
+  <div id="activity-list" class="activity-list" aria-live="polite"><div class="empty-activity">Waiting for check-ins…</div></div>
+</div>
+<script>window.eventSyncDashboard = { statsUrl: {{ url_for('organizer.session_stats', session_id=0)|tojson }} };</script>
+{% endif %}
+{% endblock %}

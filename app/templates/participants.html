@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Participants{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4"><div><span class="eyebrow">REGISTRATION DIRECTORY</span><h1 class="h2 fw-bold mt-2">Participants</h1><p class="text-secondary mb-0">Search by participant name, email or code and filter by workshop.</p></div><span class="badge text-bg-light align-self-center">{{ registrations|length }} shown</span></div>
+<div class="surface-card overflow-hidden">
+  <form method="get" class="filter-bar row g-2 align-items-end">
+    <div class="col-md-5"><label class="form-label small">Search participants</label><input class="form-control" name="q" value="{{ search }}" placeholder="Name, email, or Participant Code"></div>
+    <div class="col-md-4"><label class="form-label small">Workshop</label><select class="form-select" name="event_id"><option value="">All workshops</option>{% for event in events %}<option value="{{ event.id }}" {% if event_id == event.id %}selected{% endif %}>{{ event.name }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><button class="btn btn-outline-primary w-100">Apply filters</button></div>
+  </form>
+  <div class="table-responsive"><table class="table app-table align-middle mb-0"><thead><tr><th>Participant</th><th>Participant Code</th><th>Workshop</th><th>Registration date</th><th>Attendance</th></tr></thead><tbody>
+  {% for registration in registrations %}<tr><td><strong>{{ registration.participant.full_name }}</strong><div class="small text-secondary">{{ registration.participant.email }}</div></td><td><code>{{ registration.participant.participant_code }}</code></td><td>{{ registration.event.name }}</td><td>{{ registration.created_at|localtime('%b %d, %Y') }}</td><td>{% set registered_sessions = registration.event.sessions %}{% set checked = namespace(n=0) %}{% for s in registered_sessions %}{% if s.check_ins|selectattr('registration_id', 'equalto', registration.id)|list %}{% set checked.n = checked.n + 1 %}{% endif %}{% endfor %}<span class="badge rounded-pill {{ 'text-bg-success' if checked.n else 'text-bg-light' }}">{{ checked.n }} / {{ registered_sessions|length }} sessions</span></td></tr>
+  {% else %}<tr><td colspan="5" class="text-center text-secondary py-5">No participants match these filters.</td></tr>{% endfor %}
+  </tbody></table></div>
+</div>
+{% endblock %}

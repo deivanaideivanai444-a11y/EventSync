@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Registration details{% endblock %}
+{% block content %}
+<div class="row justify-content-center py-3"><div class="col-lg-8">
+  <span class="eyebrow">PARTICIPANT RECORD</span><h1 class="h2 fw-bold mt-2 mb-4">Registration details</h1>
+  <div class="surface-card p-4 p-md-5">
+    <div class="d-flex flex-wrap justify-content-between gap-3 align-items-start"><div><p class="small text-secondary mb-1">PARTICIPANT</p><h2 class="h4 mb-1">{{ participant.full_name }}</h2><p class="text-secondary">{{ participant.email }}</p></div><div class="participant-code compact"><small>PARTICIPANT CODE</small><strong>{{ participant.participant_code }}</strong></div></div>
+    <hr><h3 class="h6 fw-bold mb-3">Your workshops</h3>
+    {% for registration in participant.registrations %}
+      <div class="registration-row"><div><strong>{{ registration.event.name }}</strong><div class="small text-secondary">{{ registration.event.event_date|localtime('%b %d, %Y') }} · {{ registration.event.location }}</div>
+        {% for session in registration.event.sessions %}
+          {% set checked = session.check_ins|selectattr('registration_id', 'equalto', registration.id)|list %}
+          <div class="small mt-2">{{ session.name }}:
+            {% if checked %}<span class="badge rounded-pill text-bg-success">Checked in · {{ checked[0].checked_in_at|localtime }}</span>{% else %}<span class="badge rounded-pill text-bg-light">Not checked in</span>{% endif %}
+          </div>
+        {% else %}<div class="small text-secondary mt-2">Session details will be announced soon.</div>{% endfor %}
+      </div><span class="badge rounded-pill text-bg-primary">Registered</span></div>
+    {% else %}<p class="text-secondary mb-0">No workshop registrations found.</p>{% endfor %}
+  </div>
+</div></div>
+{% endblock %}
